@@ -1,4 +1,6 @@
 import './styles/base.css';
+import './styles/controls.css';
+import './styles/embed.css';
 import { AppController } from './app/AppController.js';
 
 const app = new AppController();

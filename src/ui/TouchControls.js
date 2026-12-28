@@ -25,7 +25,15 @@ export class TouchControls {
     }, options);
     document.querySelector('#pulse-button').addEventListener('click', () => app.pulse(), options);
     app.input.onClear = () => this.clear();
-    if (navigator.maxTouchPoints > 0) document.body.classList.add('touch');
+    // A touch-capable laptop still defaults to keyboard/mouse. Activate the
+    // mobile layout for a coarse primary pointer or an actual touch gesture.
+    document.body.classList.toggle('touch', window.matchMedia('(pointer: coarse)').matches);
+    window.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || document.body.classList.contains('touch')) return;
+      document.body.classList.add('touch');
+      app.pause();
+      app.game?.scale.refresh();
+    }, { ...options, capture: true });
   }
   move(event) {
     if (event.pointerId !== this.pointer) return;

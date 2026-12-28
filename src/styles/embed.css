@@ -1,0 +1,177 @@
+/* Portal iframes prioritize the playable arena over the standalone page rails.
+   Match the same compact layout in short desktop windows for manual QA. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.embedded .topbar,
+.embedded .left-rail,
+.embedded .right-rail,
+.embedded footer {
+  display: none;
+}
+
+.embedded #app {
+  padding: 8px max(12px, env(safe-area-inset-left));
+}
+
+.embedded #layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+}
+
+.embedded .game-column {
+  width: min(100%, calc(100dvh - 86px));
+  max-width: none;
+}
+
+.embedded .hud {
+  height: 44px;
+  gap: 16px;
+}
+
+.embedded .hud > div > span {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.embedded .hud strong {
+  font-size: 21px;
+}
+
+.embedded .hud .hud-time strong {
+  font-size: 18px;
+}
+
+.embedded .hud .hud-phase strong {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.embedded .hud .icon-button {
+  width: 32px;
+  height: 32px;
+  margin-left: 0;
+}
+
+.embedded .under-arena {
+  height: 26px;
+  font-size: 11px;
+}
+
+.embedded .under-arena kbd {
+  font-size: 11px;
+}
+
+.embedded #effect-status,
+.embedded .live-label,
+.embedded .screen .micro,
+.embedded .screen .title-rule {
+  display: none;
+}
+
+.embedded .screen {
+  padding: 2px;
+}
+
+.embedded .screen h2 {
+  font-size: 26px;
+  margin: 8px 0 12px;
+}
+
+.embedded .screen p,
+.embedded .screen .eyebrow,
+.embedded .screen .menu-links > button,
+.embedded .screen .help-list,
+.embedded .screen .settings-note,
+.embedded .screen .settings-row small,
+.embedded .run-stats span,
+.embedded .run-stats .full {
+  font-size: 11px !important;
+  letter-spacing: 0.3px;
+}
+
+.embedded .screen .eyebrow {
+  margin-bottom: 8px;
+}
+
+.embedded .screen .lead {
+  margin: 10px 0 14px;
+}
+
+.embedded .screen .primary,
+.embedded .screen .secondary {
+  padding: 12px;
+  margin: 9px 0;
+}
+
+.embedded .screen .menu-links {
+  margin-top: 10px;
+}
+
+.embedded .screen .settings-row {
+  padding: 8px 0;
+}
+
+.embedded .screen .help-list {
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.embedded .screen .result-score {
+  font-size: 40px;
+}
+
+.embedded .phase-banner {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.embedded #joystick > span,
+.embedded #pulse-button {
+  font-size: 11px;
+}
+
+.embedded.touch .game-column {
+  max-width: min(100%, calc(100dvh - 220px));
+}
+
+@media (max-height: 640px) and (min-width: 701px) and (pointer: fine) {
+  body:not(.touch) .topbar,
+  body:not(.touch) .left-rail,
+  body:not(.touch) .right-rail,
+  body:not(.touch) footer {
+    display: none;
+  }
+
+  body:not(.touch) #app {
+    padding: 8px 12px;
+  }
+
+  body:not(.touch) #layout {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+  }
+
+  body:not(.touch) .game-column {
+    width: min(100%, calc(100dvh - 86px));
+    max-width: none;
+  }
+
+  body:not(.touch) .hud {
+    height: 44px;
+  }
+
+  body:not(.touch) .under-arena {
+    height: 26px;
+  }
+}
+
+/* Mobile landscape geometry is shared with standalone in controls.css. */

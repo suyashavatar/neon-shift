@@ -13,3 +13,8 @@ coverage/
 !.env.example
 *.pem
 *.key
+publishing/crazygames/*.zip
+publishing/crazygames/*.mp4
+publishing/crazygames/*.webm
+publishing/crazygames/recordings/
+publishing/crazygames/upload/

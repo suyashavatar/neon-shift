@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: process.env.TEST_PREVIEW ? '**/publishing.spec.js' : '**/game.spec.js',
+  testMatch: process.env.TEST_PREVIEW ? '**/publishing.spec.js' : ['**/game.spec.js', '**/portal.spec.js', '**/landscape.spec.js'],
   outputDir: process.env.TEST_PREVIEW ? 'test-results/production' : 'test-results/development',
   fullyParallel: false,
   workers: 1,

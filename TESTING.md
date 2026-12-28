@@ -5,7 +5,7 @@
 | Check | Result |
 | --- | --- |
 | `npm test` | 20 unit tests passed |
-| `npm run test:e2e` | 20 Chromium browser tests passed |
+| `npm run test:e2e` | 28 Chromium browser tests passed |
 | Browser suite using `PLAYWRIGHT_CHANNEL=msedge` | 20 Edge browser tests passed |
 | `npm run test:production` | Release built; 2 production browser tests passed |
 | Dependency installation/audit | 0 reported vulnerabilities |
@@ -61,3 +61,25 @@ Production tests serve the actual `dist/` output under
 Spawn fairness uses conservative separation, warnings, hazard caps, authored
 patterns and a bounded reachability check. Additional human balance testing,
 particularly during Inversion and Drift, remains necessary before publication.
+
+## Android landscape regression
+
+A reported Android landscape failure was reproduced at an 844 x 390 CSS-pixel
+viewport: desktop grid rules overrode the touch layout and reduced the arena to
+5 x 5 pixels. Earlier bounds-only checks missed this because a collapsed arena
+was still technically inside the viewport.
+
+The fix loads touch styles after desktop styles, gives the landscape arena an
+explicit viewport-bounded grid track, shares that geometry with portal iframes,
+and accounts for safe-area padding. The arena is now 306 x 306 at 844 x 390.
+
+Five new browser regressions verify:
+- A substantial arena and canvas, not just in-bounds coordinates.
+- Short landscape windows from 640 x 280 through 915 x 412.
+- Rotation, explicit resume, simultaneous joystick/Pulse, and released input.
+- Landscape gameplay and rotation inside a CrazyGames-style mobile iframe.
+- Asymmetric safe-area padding without horizontal or vertical page overflow.
+
+These latest regressions were run using Chromium mobile emulation, not a
+physical Android handset. The earlier 20-test Edge run remains historical;
+physical-device validation is still required for the reported phone/browser.

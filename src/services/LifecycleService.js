@@ -1,5 +1,6 @@
 export class LifecycleService {
   constructor(app) {
+    document.body.classList.toggle('embedded', window.self !== window.top);
     this.abort = new AbortController();
     const options = { signal: this.abort.signal };
     const interrupt = () => {
