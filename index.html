@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b15" />
+    <meta name="description" content="NEON SHIFT — a fast, original neon arcade survival game. Move. Adapt. Survive." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>NEON SHIFT — Arcade Survival</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="NEON SHIFT home" data-action="home">N<span>✦</span>S <small>NEON SHIFT</small></a>
+        <span class="top-caption">ARCADE SURVIVAL <i></i> SYSTEM ONLINE</span>
+        <button class="icon-button" data-action="sound" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      </header>
+      <main id="layout">
+        <aside class="left-rail">
+          <div class="rail-label">INDEPENDENT ARCADE / 001</div>
+          <h1>NEON<br /><span>SHIFT</span><sup>✦</sup></h1>
+          <p class="tagline">Move. Adapt. <em>Survive.</em></p>
+          <div class="rail-divider"></div>
+          <div class="best-card"><span>PERSONAL BEST</span><strong id="rail-best">00000</strong><small>YOUR NEXT TARGET</small></div>
+          <div class="phase-list">
+            <span class="rail-label">FOUR PHASES. ONE CORE.</span>
+            <div><b class="phase-dot blue"></b><span>STABLE</span><small>Stay in control</small></div>
+            <div><b class="phase-dot red"></b><span>INVERSION</span><small>Reverse your instincts</small></div>
+            <div><b class="phase-dot yellow"></b><span>SURGE</span><small>Outrun the pressure</small></div>
+            <div><b class="phase-dot purple"></b><span>DRIFT</span><small>Find your flow</small></div>
+          </div>
+          <div class="rail-bottom"><span>∞</span> NO TWO RUNS ALIKE</div>
+        </aside>
+        <section class="game-column" aria-label="Game">
+          <div id="hud" class="hud">
+            <div><span>SCORE</span><strong id="score">00000</strong></div>
+            <div class="hud-time"><span>SURVIVAL</span><strong id="time">00:00</strong></div>
+            <div class="hud-phase"><span>ARENA PHASE</span><strong id="phase">◇ STABLE</strong></div>
+            <button id="pause-button" class="icon-button" data-action="pause" aria-label="Pause game" disabled>Ⅱ</button>
+          </div>
+          <div id="arena-wrap">
+            <div id="game"></div>
+            <div class="arena-corner tl"></div><div class="arena-corner tr"></div><div class="arena-corner bl"></div><div class="arena-corner br"></div>
+            <div id="phase-banner" class="phase-banner" aria-live="polite"></div>
+            <div id="overlay" class="overlay">
+              <div class="screen" role="status"><span class="eyebrow">INITIALIZING CORE</span><h2>NEON <span>SHIFT</span></h2><p>Charging the arena…</p><div class="loading-line"></div></div>
+            </div>
+          </div>
+          <div class="under-arena">
+            <div class="pulse-status"><span class="status-dot"></span><b id="ability-status">PULSE READY</b><kbd>SPACE</kbd></div>
+            <span id="effect-status">COLLECT ENERGY. AVOID THE EDGES OF DANGER.</span>
+            <span class="live-label">LIVE <i></i></span>
+          </div>
+          <div id="touch-controls" class="touch-controls">
+            <div id="joystick" role="application" aria-label="Movement joystick"><div class="stick-ring"></div><div id="stick"></div><span>MOVE</span></div>
+            <button id="pulse-button" aria-label="Activate pulse"><span>✦</span>PULSE</button>
+          </div>
+        </section>
+        <aside class="right-rail">
+          <div class="signal"><i></i><i></i><i></i><i></i><span>CORE CONNECTED</span></div>
+          <div class="rail-label">THE BRIEF</div>
+          <h2>Stay sharp.<br />Shift faster.</h2>
+          <p>The arena never stands still.<br />Neither should you.</p>
+          <div class="legend"><i class="legend-core"></i><div><b>YOU ARE THE CORE</b><span>Small. Bright. Hard to catch.</span></div></div>
+          <div class="legend"><i class="legend-orb"></i><div><b>COLLECT ENERGY</b><span>Each orb adds +25 points.</span></div></div>
+          <div class="legend"><i class="legend-shard"></i><div><b>DODGE THE SHARDS</b><span>One hit. One more run.</span></div></div>
+          <div class="tip-card"><span>FIELD NOTE / 01</span><p>Don't chase every orb.<br />Sometimes the best move<br />is the one you don't make.</p></div>
+          <button class="text-button" data-action="help">HOW TO PLAY <span>↗</span></button>
+          <button class="text-button" data-action="settings">SETTINGS <span>⚙</span></button>
+        </aside>
+      </main>
+      <footer><span>BUILT FOR THE NEXT ATTEMPT.</span><div><span class="desktop-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> MOVE</span><span><kbd>ESC</kbd> PAUSE</span></div><span>NEON SHIFT <b>v1.0</b></span></footer>
+    </div>
+    <noscript>NEON SHIFT needs JavaScript enabled to play.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
